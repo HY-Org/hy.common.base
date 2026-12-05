@@ -32,6 +32,15 @@ public class JU_StringHelp
 {
     
     @Test
+    public void test_Length()
+    {
+        System.out.println("你好ABC".length());
+        System.out.println("20260924000000001ABC".substring(0 ,8 + 9));
+    }
+    
+    
+    
+    @Test
     public void test_splitTextNumber()
     {
         Help.print(StringHelp.splitTextNumber("ABC" ,0 ,1));

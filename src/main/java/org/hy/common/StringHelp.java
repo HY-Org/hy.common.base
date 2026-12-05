@@ -70,6 +70,7 @@ import com.fasterxml.uuid.Generators;
  *              v1.23 2025-05-09   1.添加 将一个大字符串分割为多个小的字符串。分割条件是长度
  *                                 2.添加 按IEEE754标准将十六进制转为浮点数，按大端字节序。
  *              v1.24 2026-04-03   1.添加 52位和62位随机字符串的生成
+ *              v1.25 2026-12-05   1.修正：毫秒级时间的中错解释为占位符
  * 
  * @createDate  2009-08-21
  */
@@ -3807,6 +3808,7 @@ public final class StringHelp
      *              v7.0  2023-05-25  添加：支持外界定义占位符是什么
      *              v8.0  2025-06-17  添加：支持用{}限定占位符边界，如格式 {:School.users.$get(A).ref} 
      *                                     注：当用{}限定占位符时，返回结果的Map.key也是包括{}的。
+     *              v9.0  2026-12-05  修正：毫秒级时间的中错解释为占位符
      *
      * @param i_Placeholder   占位符是什么。如冒号:、井号#等
      * @param i_Text          要解释的字符串
@@ -3862,6 +3864,20 @@ public final class StringHelp
                     if ( Help.isNumber(v_PlaceHolder) )
                     {
                         continue;
+                    }
+                }
+                
+                // 严格规则：占位符的命名，不能是小于等于2位的纯数字
+                //            防止将类似于时间格式 00:00:00.000（中的00.000） 的字符解释为占位符
+                String [] v_PlaceHolders = v_PlaceHolder.split("\\.");
+                if ( v_PlaceHolders.length >= 2 )
+                {
+                    if ( v_PlaceHolders[0].length() <= v_StrictRules )
+                    {
+                        if ( Help.isNumber(v_PlaceHolder) )
+                        {
+                            continue;
+                        }
                     }
                 }
             }
