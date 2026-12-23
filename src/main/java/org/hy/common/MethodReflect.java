@@ -1880,7 +1880,11 @@ public class MethodReflect implements Serializable
             return v_ListValue;
         }
         
-        if ( v_ListValue == null )
+        if ( v_MethodURLArr.length == 1 )
+        {
+            return v_ListValue;
+        }
+        else if ( v_ListValue == null )
         {
             return null;
         }

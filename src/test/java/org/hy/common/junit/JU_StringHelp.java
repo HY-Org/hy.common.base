@@ -259,6 +259,7 @@ public class JU_StringHelp
     @Test
     public void test_replaceFirst()
     {
+        System.out.println(StringHelp.replaceFirst("0" ,"0" + "." ,""));
         System.out.println("非首位时：" + StringHelp.replaceFirst("#$%_ABC_123_ABC_456_ABC_789" ,"ABC" ,"XYZ"));
         System.out.println("在首位时：" + StringHelp.replaceFirst("ABC_123_ABC_456_ABC_789"     ,"ABC" ,"XYZ"));
         System.out.println("在末尾时：" + StringHelp.replaceFirst("#$%_123_ABC"                 ,"ABC" ,"XYZ"));
